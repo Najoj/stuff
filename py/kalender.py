@@ -14,21 +14,23 @@ maanader = jan, feb, mar, apr, maj, jun, jul, aug, sep, okt, nov, dec = range(1,
 
 def skottaar(year: int) -> bool:
     """
-    >>> skottaar(1)
+    >>> skottaar(2000)
+    True
+    >>> skottaar(2001)
     False
-    >>> skottaar(4)
+    >>> skottaar(2004)
     True
-    >>> skottaar(100)
-    True
-    >>> skottaar(400)
+    >>> skottaar(2100)
+    False
+    >>> skottaar(2400)
     True
 
     :param year: Year as int to test
     :return: True if leap year, False otherwise
     """
     div4 = year % 4 == 0
-    div100 = year % 4 == 0
-    div400 = year % 4 == 0
+    div100 = year % 100 == 0
+    div400 = year % 400 == 0
     return (div4 and not div100) or div400
 
 
