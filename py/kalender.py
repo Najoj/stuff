@@ -9,7 +9,8 @@ import datetime
 import math
 
 veckodagar = man, tis, ons, tor, fre, loer, soen = range(0, 7)
-maanader = jan, feb, mar, apr, maj, jun, jul, aug, sep, okt, nov, dec = range(1, 13)
+maanader = jan, feb, mar, apr, maj, jun, jul, aug, sep, okt, nov, dec = range(
+    1, 13)
 
 
 def skottaar(year: int) -> bool:
@@ -70,6 +71,7 @@ def get_day_of_week(year, month, day):
 
 
 class Date:
+    """ Represent dates, with information about the day """
     def __init__(self, year, month, day,
                  description=None, red=False, flag=False):
         self.year = year
@@ -80,12 +82,14 @@ class Date:
         self.red_day = red
         self.flag_day = flag
 
-        self.day_of_week = 0 if year == 0 else get_day_of_week(year, month, day)
+        self.day_of_week = 0 if year == 0 else get_day_of_week(
+            year, month, day)
 
         _is_leap_year = skottaar(year)
         self._days_in_month = {jan: 31,
                                feb: 28 + (1 if _is_leap_year else 0),
-                               mar: 31, apr: 30, maj: 31, jun: 30, jul: 31, aug: 31, sep: 30, okt: 31, nov: 30, dec: 31}
+                               mar: 31, apr: 30, maj: 31, jun: 30, jul: 31,
+                               aug: 31, sep: 30, okt: 31, nov: 30, dec: 31}
 
     def __add__(self, other: int):
         """
@@ -191,18 +195,19 @@ class Date:
 
         if other.year < self.year:
             return True
-        elif other.year > self.year:
+        if other.year > self.year:
             return False
 
         if other.month < self.month:
             return True
-        elif other.month > self.month:
+        if other.month > self.month:
             return False
 
         if other.day < self.day:
             return True
-        #elif other.day > self.day:
+        # elif other.day > self.day:
         return False
+
 
 def skaertorsdagen(year: int) -> Date:
     """
@@ -288,7 +293,7 @@ def paaskafton(year: int) -> Date:
 _paaskdagen = None
 
 
-def paaskdagen(year: int, force=False) -> Date:
+def paaskdagen(year: int) -> Date:
     """
     >>> d = paaskdagen(2022)
     >>> d.year, d.month, d.day
@@ -318,7 +323,7 @@ def paaskdagen(year: int, force=False) -> Date:
         n = (4 + d - d // 4) % 7
         d = (19 * a + m) % 30
         e = (2 * b + 4 * c + 6 * d + n) % 7
-        day = (22 + d + e)
+        day = 22 + d + e
 
         if (d == 29) and (e == 6):
             _paaskdagen = Date(year, apr, 19)
@@ -624,7 +629,8 @@ def valdagen(year):
     (2026, 9, 13)
     """
     # Andra söndagen i september, vid valår
-    _valdagen = Date(year, sep, 1, description='Valdagen', red=False, flag=True)
+    _valdagen = Date(year, sep, 1, description='Valdagen',
+                     red=False, flag=True)
 
     second = 1 if _valdagen.day_of_week == soen else 0
     increment = 1
@@ -637,33 +643,40 @@ def valdagen(year):
     return _valdagen
 
 
-
-def foersta_advent(aar):
-    _advent = Date(aar, dec, 24, description='Första advent', red=False, flag=False)
+def foersta_advent(_aar):
+    """ First day of Advent """
+    _advent = Date(_aar, dec, 24, description='Första advent',
+                   red=False, flag=False)
     while _advent.day_of_week != soen:
         _advent -= 1
     _advent -= 7*3
     return _advent
 
 
-def andra_advent(aar):
-    _advent = Date(aar, dec, 24, description='Andra advent', red=False, flag=False)
+def andra_advent(_aar):
+    """ Sunday after first Advent """
+    _advent = Date(_aar, dec, 24, description='Andra advent',
+                   red=False, flag=False)
     while _advent.day_of_week != soen:
         _advent -= 1
     _advent -= 7*2
     return _advent
 
 
-def tredje_advent(aar):
-    _advent = Date(aar, dec, 24, description='Tredje advent', red=False, flag=False)
+def tredje_advent(_aar):
+    """ Sunday before last Advent """
+    _advent = Date(_aar, dec, 24, description='Tredje advent',
+                   red=False, flag=False)
     while _advent.day_of_week != soen:
         _advent -= 1
     _advent -= 7*1
     return _advent
 
 
-def fjaarde_advent(aar):
-    _advent = Date(aar, dec, 24, description='Fjärde advent', red=False, flag=False)
+def fjaerde_advent(_aar):
+    """ Sunday before Christmas eve, unless Christmas eve is a Sunday."""
+    _advent = Date(_aar, dec, 24, description='Fjärde advent',
+                   red=False, flag=False)
     while _advent.day_of_week != soen:
         _advent -= 1
     _advent -= 7*0
@@ -671,17 +684,19 @@ def fjaarde_advent(aar):
 
 
 def main(aar: int):
+    """ Collect important dates to put in calcurse format """
     dates = [
-        ## Januari
+        # Januari
         # Varje år
         Date(0, jan, 1, description='Nyårsdagen', red=True, flag=True),
         Date(0, jan, 5, description='Trettondagsafton', red=True, flag=False),
         Date(0, jan, 6, description='Trettondedag jul', red=True, flag=False),
         Date(0, jan, 28, description='Konungens namnsdag', red=False, flag=True),
-        ## Februari
-        ## Mars
+        # Februari
+        # Mars
         # Varje år
-        Date(0, mar, 8, description='Internationella kvinnodagen', red=False, flag=False),
+        Date(0, mar, 8, description='Internationella kvinnodagen',
+             red=False, flag=False),
         Date(0, mar, 10, description='Mario-dagen', red=False, flag=False),
         Date(0, mar, 14, description='π-dagen', red=False, flag=False),
         # April, typ
@@ -693,44 +708,49 @@ def main(aar: int):
         # Varje år
         Date(0, apr, 30, description='Valborgsmässoafton', red=True, flag=False),
         Date(1946, apr, 30, description='Konungens födelsedag', red=False, flag=True),
-        ## Maj
+        # Maj
         # Varje år
         Date(0, maj, 1, description='Första maj', red=True, flag=True),
         # Varje år
         Date(0, maj, 29, description='Veterandagen', red=False, flag=True),
         mors_dag(aar),
-        ## April, juni
+        # April, juni
         kristi_himmelfaerdsdag(aar),
         pingstafton(aar),
         pingstdagen(aar),
-        ## Juni
+        # Juni
         Date(aar, jun, 6, description='Sveriges nationaldag', red=True, flag=True),
         midsommarafton(aar),
         midsommardagen(aar),
         # Juli
-        Date(1977, jul, 14, description='Kronprinsessans födelsedag', red=False, flag=True),
-        ## Augusti
+        Date(1977, jul, 14, description='Kronprinsessans födelsedag',
+             red=False, flag=True),
+        # Augusti
         # Varje år
         Date(0, aug, 8, description='Drottningens namnsdag', red=False, flag=True),
-        ## September
-        ## Oktober
-        Date(0, okt, 11, description='Internationella flickdagen', red=False, flag=False),
+        # September
+        # Oktober
+        Date(0, okt, 11, description='Internationella flickdagen',
+             red=False, flag=False),
         Date(0, okt, 24, description='FN-dagen', red=False, flag=True),
-        ## November
+        # November
         Date(0, nov, 6, description='Gustav Adolfsdagen', red=False, flag=True),
-        Date(0, nov, 19, description='Internationella mansdagen', red=False, flag=False),
-        Date(0, nov, 25, description='Internationella dagen mot våld mot kvinnor', red=False, flag=False),
-        
+        Date(0, nov, 19, description='Internationella mansdagen',
+             red=False, flag=False),
+        Date(0, nov, 25, description='Internationella dagen mot våld mot kvinnor',
+             red=False, flag=False),
+
         fars_dag(aar),
         allhelgonaafton(aar),
         alla_helgons_dag(aar),
-        ## December
-        Date(1943, dec, 23, description='Drottningens födelsedag', red=False, flag=True),
+        # December
+        Date(1943, dec, 23, description='Drottningens födelsedag',
+             red=False, flag=True),
         # Varje år
         foersta_advent(aar),
         andra_advent(aar),
         tredje_advent(aar),
-        fjaarde_advent(aar),
+        fjaerde_advent(aar),
         Date(0, dec, 10, description='Nobeldagen', red=False, flag=True),
         Date(0, dec, 24, description='Julafton', red=False, flag=False),
         Date(0, dec, 25, description='Juldagen', red=True, flag=True),
@@ -750,10 +770,10 @@ if __name__ == '__main__':
     arguments = parser.parse_args()
 
     if arguments.aar is None:
-        calendar.date = collections.namedtuple('Date', ['year', 'month', 'day'])
+        calendar.date = collections.namedtuple(
+            'Date', ['year', 'month', 'day'])
         aar = datetime.datetime.now().date().strftime('%Y')
         aar = int(aar)
     else:
         aar = int(arguments.aar)
     main(aar)
-
