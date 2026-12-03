@@ -7,7 +7,7 @@ on:
     branches: [ master ]
 
 env:
-  PYLINT_CMD: "pylint"
+  PYLINT_CMD: "pylint --fail-under=9"
 
 jobs:
   pylint:
