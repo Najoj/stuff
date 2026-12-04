@@ -54,7 +54,7 @@ if __name__ == "__main__":
             sys.exit(1)
 
         artist_value = get_vorbis_comment(file_path, 'Artist')
-        
+
     else:
         print('Usage: [<tag> <value>] <file>', file=sys.stderr)
         sys.exit(1)

@@ -17,7 +17,8 @@ import mutagen
 INFO = 'info'  # Extra parenthesized information (e.g. live, cover, etc.)
 TITLE = 'title'  # Name of track
 ARTIST = 'artist'  # Name of artist or band
-ARTISTSORT = 'artistsort'  # Sortable name of artist (e.g. 'Beatles, The' and 'Lennon, John')
+# Sortable name of artist (e.g. 'Beatles, The' and 'Lennon, John')
+ARTISTSORT = 'artistsort'
 
 
 def parent(word: str, first_word: bool) -> str:
@@ -50,7 +51,8 @@ def parent(word: str, first_word: bool) -> str:
 
     word = word.lower()
 
-    lower_cased = ('a', 'an', 'and', 'as', 'at', 'but', 'for', 'nor', 'of', 'or', 'the', 'to', 'by')
+    lower_cased = ('a', 'an', 'and', 'as', 'at', 'but', 'for',
+                   'nor', 'of', 'or', 'the', 'to', 'by')
 
     cap = first_word or word not in lower_cased
     if cap:
@@ -203,7 +205,7 @@ def main():
 
             if ARTISTSORT in file:
                 if ((ARTIST in file and file[ARTISTSORT] == file[ARTIST])
-                    or (not file[ARTISTSORT][0].strip())):
+                        or (not file[ARTISTSORT][0].strip())):
                     file.pop(ARTISTSORT)
 
             # Save tags
@@ -217,7 +219,8 @@ def main():
                     artist = at[0]
                     title = at[1].rsplit('.')[0]
 
-                    changed = (artist != file[ARTIST][0]) or (title != file[TITLE][0])
+                    changed = (artist != file[ARTIST][0]) or (
+                        title != file[TITLE][0])
 
             if changed:
                 # New filename
@@ -236,17 +239,19 @@ def main():
                     artist = ' '.join(artist_split[1:]) + ', The'
                     file[ARTISTSORT][0] = artist
 
-                filename =  f'{artist} - {title}{info}.{ext}'
+                filename = f'{artist} - {title}{info}.{ext}'
                 filename = os.path.join(directory, filename)
 
                 if filename != arg:
                     answer = ''
                     while answer not in ('y', 'n'):
-                        answer = input(f'Move {arg} to {filename}? [y/n]').lower()
+                        answer = input(
+                            f'Move {arg} to {filename}? [y/n]').lower()
                     if answer == 'y':
                         try:
                             if os.path.exists(filename):
-                                print(f'{filename} already exist. Will not overwrite.')
+                                print(
+                                    f'{filename} already exist. Will not overwrite.')
                             else:
                                 os.rename(arg, filename)
                         except OSError:

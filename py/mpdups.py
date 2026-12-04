@@ -12,6 +12,7 @@ DEBUG = False
 DELETE_FILE = os.getenv('HOME')
 DELETE_FILE = os.path.join(DELETE_FILE, '.mpc_delete_me')
 
+
 class Song:
     def __init__(self, filename, _at_key, list_position):
         self.filename = filename
@@ -29,7 +30,7 @@ class Song:
 
     def __repr__(self):
         return str(self)
-    
+
     def __lt__(self, other):
         return self.filename < other.filename
 
@@ -55,7 +56,6 @@ def _delete(files: list) -> int:
     with open(DELETE_FILE, 'a+') as f:
         for _file in files:
             f.write(str(_file) + os.linesep)
-            
 
 
 def sanitize(string: str) -> str:
@@ -122,7 +122,8 @@ def get_from_config(setting: str, default=None) -> str:
     if setting in config:
         value = config[setting]
     if value is None and default is None:
-        raise ValueError('No value for {} in {}.'.format(setting, _CONFIG_FILE))
+        raise ValueError(
+            'No value for {} in {}.'.format(setting, _CONFIG_FILE))
     if value is None:
         return default
     return value
@@ -137,9 +138,9 @@ assert music_directory is not None, f'No music directory found in {_CONFIG_FILE}
 # Connect to MPD
 client = musicpd.MPDClient()
 client.connect('localhost', port)
-#try:
+# try:
 #    client.connect(host, port)
-#except ConnectionError:
+# except ConnectionError:
 
 
 client.update(True)

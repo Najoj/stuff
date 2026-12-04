@@ -72,6 +72,7 @@ def get_day_of_week(year, month, day):
 
 class Date:
     """ Represent dates, with information about the day """
+
     def __init__(self, year, month, day,
                  description=None, red=False, flag=False):
         self.year = year

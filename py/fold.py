@@ -5,6 +5,7 @@ import os.path
 import sys
 import argparse
 
+
 def parse_arguments() -> (str, str, str):
     parser = argparse.ArgumentParser()
     parser.add_argument('left', type=str,
@@ -29,6 +30,7 @@ def parse_arguments() -> (str, str, str):
         print(f'Warning: Outputfile {_output} already exist.')
 
     return _left, _right, _output
+
 
 def main(_left_file, _right_file, _output_file) -> int:
     with open(_left_file, 'r+') as f:
@@ -68,8 +70,8 @@ def main(_left_file, _right_file, _output_file) -> int:
             f.writelines(_output_file_content)
     return 0
 
+
 if __name__ == '__main__':
     left_file, right_file, output_file = parse_arguments()
     return_code = main(left_file, right_file, output_file)
     sys.exit(return_code)
-

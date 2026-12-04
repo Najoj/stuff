@@ -40,7 +40,7 @@ def main():
         # Connect to the MPD server
         client = MPDClient()
         client.connect("localhost", 6600)
-        client.socket_timeout = 1 # seconds
+        client.socket_timeout = 1  # seconds
         title_string = parser(client, str(sys.argv[1]))
 
     except TypeError:
@@ -51,7 +51,7 @@ def main():
         return_value = 1
         title_string = "Could not connect to the MPD server"
 
-    #print( int( client.status()['time'].split(':')[0] ) )
+    # print( int( client.status()['time'].split(':')[0] ) )
 
     # If we have to cut dow the string or not
     if LENGTH >= len(title_string):
@@ -90,4 +90,3 @@ if __name__ == '__main__':
         sys.exit(main())
     except Exception as e:
         print(e)
-

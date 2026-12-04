@@ -11,6 +11,7 @@ def _print_warning(*args):
     msg = ' '.join(str(x) for x in args)
     print(msg, file=sys.stderr)
 
+
 if len(sys.argv) < 2:
     print('Usage:', sys.argv[0], 'oggfile [..]]')
     sys.exit(1)
@@ -59,7 +60,7 @@ for ogg_file in sys.argv[1:]:
     if ')' == title[-1] or ')' == audio['title'][-1]:
         if ')' == title[-1]:
             artist_title_match = re_title_info.fullmatch(title)
-        else: # if ')' == audio['title'][-1]:
+        else:  # if ')' == audio['title'][-1]:
             artist_title_match = re_title_info.fullmatch(audio['title'])
 
         if artist_title_match is not None:

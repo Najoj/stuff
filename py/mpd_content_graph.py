@@ -230,7 +230,6 @@ def _clean_up():
     if last_key not in new_content.keys():
         new_content[last_key] = original_content[last_key]
 
-
     with open(new_file, 'w') as f:
         f.write(json.dumps(new_content))
 

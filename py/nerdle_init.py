@@ -3561,7 +3561,7 @@ for pos in range(possible_len):
     one = possible[pos]
     while next < possible_len:
         two = possible[next]
-        ok = True 
+        ok = True
         if one.find('=') == two.find('='):
             ok = False
         for l in one:
@@ -3571,8 +3571,7 @@ for pos in range(possible_len):
                 break
             elif l in two:
                 ok = False
-        
+
         next += 1
         if ok:
             print(f'One: {one}\tTwo: {two}')
-
