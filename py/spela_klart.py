@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding:utf-8 -*-
-
-from musicpd import MPDClient
-
 import os
 import sys
 import time
 
+from musicpd import MPDClient
 
 def printTime(t):
     # Time in minutes and rest

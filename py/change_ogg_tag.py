@@ -1,8 +1,8 @@
-import mutagen
-from mutagen.oggvorbis import OggVorbis
 import sys
 import os
 
+import mutagen
+from mutagen.oggvorbis import OggVorbis
 
 def add_vorbis_comment(_file_path, _comment_key, _comment_value) -> bool:
     try:
