@@ -112,7 +112,8 @@ elif [ $# -gt 0 ]; then
     echo "$BASE""$FILE"
 fi
 
-convert -size "$SIZE" -flip "$CURRENT" "$CURRENT_MIRROR"
+convert -size "$SIZE" -flip "$CURRENT" "${CURRENT_MIRROR}.tmp"
+exch "${CURRENT_MIRROR}.tmp" "${CURRENT_MIRROR}"
 #composite -alpha on "$TRANS" "$CURRENT_MIRROR" "$CURRENT_MIRROR_TRANS" && \
 #montage -tile 1x2 -geometry 100x100+0+0 -borderwidth 0x0+0+0 "$CURRENT" "$CURRENT_MIRROR_TRANS" "$COMBINED"
 
