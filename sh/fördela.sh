@@ -2,8 +2,11 @@
 
 source "${HOME}/src/utils.sh" || exit 1
 LOG="${HOME}/.fördela.log"
-
-date >> "$LOG"
+if grep -q "$(date +"%a %d %b %Y")" "$LOG"; then
+        date >> "$LOG"
+else
+        date > "$LOG"
+fi
 echo "$@" >> "$LOG"
 
 if [[ "$1" == "--no-update" ]]; then
