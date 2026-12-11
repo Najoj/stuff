@@ -1,31 +1,43 @@
 #!/usr/bin/env bash
 
+get_freq()
+{
+        local DOY
+        DOY=$(date +%j)
+        # Song frequency changes
+        FREQ_L=10   # low
+        FREQ_M=5    # midd
+        FREQ_H=15   # high
+
+        if (( DOY < FIRST_ADVENT + 14 )); then
+                FREQ=$FREQ_L
+        elif (( DOY > DOY_XMAS )); then
+                FREQ=$FREQ_M
+        else
+                FREQ=$FREQ_H
+        fi
+}
+
 # Re-write of julmusik.sh without flock
 # shellcheck disable=SC1091
 source "${HOME}/src/utils.sh"
 
-# Not before December
-DAY=$(date +%_d)
-MONTH=$(date +%_m)
-if [[ $MONTH -lt 12 ]]; then
-        echo "Inte ens december, dumsnut!"
+# Not before first of advent, all through 20 days after Christmas
+DOY=$(date +%j)
+DOW_XMAS="$(date --date="24 December" +%w)"
+DOY_XMAS="$(date --date="24 December" +%j)"
+
+FIRST_ADVENT=$((DOY_XMAS - DOW_XMAS - 7*3))
+TWENTY_DAY=13  # January 13
+
+if (( FIRST_ADVENT > DOY )); then
+        print_warning "Det har inte varit första advent än."
         exit 1
-elif [[ $DAY -gt 24 ]]; then
-        echo "Julafton har redan varit, dumbom!"
+elif (( TWENTY_DAY >= DOY )); then
+        print_warning "Tjugondagen har redan varit"
+        exit 1
 fi
 
-# Song frequency changes
-FREQ_L=10   # low
-FREQ_M=5    # midd
-FREQ_H=15   # high
-
-if [[ $DAY -le 12 ]]; then
-        FREQ=$FREQ_L
-elif [[ $DAY -le 24 ]]; then
-        FREQ=$FREQ_M
-else
-        FREQ=$FREQ_H
-fi
 
 # List of directories relative mpd's music_directory.
 JULLISTA="/media/musik/.spellistor/jullista.m3u"
@@ -42,27 +54,16 @@ TEMP=$(mktemp)
 sort -u "$JULLISTA" > "$TEMP"
 mv -vn "$TEMP" "$JULLISTA"
 
-N=$(sort -u "$JULLISTA" | wc -l)
+N=$(wc -l "$JULLISTA" | cut -d' ' -f1)
 I=0
-sort -u "$JULLISTA" | shuf | while read -r file; do
+shuf "$JULLISTA" | while read -r file; do
         ((I++))
+        FREQ=$(get_freq)
         printf "%d / %d. %s\n" "$I" "$N" "$file"
         if [[ -e "/media/musik/$file" ]]; then
                 mpc insert "$file"
-                spela_klart "$FREQ"
                 echo "#${file}" >> "$RMPL"
-                echo ""
-        fi
-        DAY=$(date +%_d)
-        if [[ $DAY -lt 12 ]]; then
-                FREQ=$FREQ_L
-        elif [[ $DAY -le 24 ]]; then
-                FREQ=$FREQ_M
-        elif [[ $DAY -le 31 ]]; then
-                FREQ=$FREQ_H
-        else
-                echo "Gott nytt år!"
-                exit 1
+                spela_klart "$FREQ"
         fi
 done
 
