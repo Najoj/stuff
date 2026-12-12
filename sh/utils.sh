@@ -215,7 +215,7 @@ function progress_bar() {
 
                 >&2 printf "\r%s %'d / %'d (%d%%)" "$s" "$current" "$len" "$perc_done"
 
-                if [[ "$current" == "$len" ]]; then
+		if (( current == len )); then
                         echo ""
                         return 1 # debatable
                 fi
@@ -224,8 +224,6 @@ function progress_bar() {
         fi
 }
 
-# Run cmd len times, showing a progress bar.
-# Returns 0 when all runs succeed, 1 on bad arguments or if cmd fails.
 function auto_progress_bar() {
         local len=$1
         local cmd=$2
