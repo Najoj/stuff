@@ -17,7 +17,7 @@ echo -e '\033]2;'$TITLE'\007'
 
 TMP=".svtplay-dl-"
 TRGT=${URL#*/*/*/}
-if echo $TRGT | grep -q video; then
+if echo "$TRGT" | grep -q video; then
         TRGT=${URL#*/*/*/*/*/}
         TRGT=${TRGT%*/*}
 fi
