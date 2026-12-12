@@ -215,7 +215,7 @@ function progress_bar() {
 
                 >&2 printf "\r%s %'d / %'d (%d%%)" "$s" "$current" "$len" "$perc_done"
 
-                if [[ $current == $len ]]; then
+                if [[ "$current" == "$len" ]]; then
                         echo ""
                         return 1 # debatable
                 fi
@@ -224,33 +224,21 @@ function progress_bar() {
         fi
 }
 
-# Unique lines in file
-#function unique_lines() {
-        #local file
-        #local temp
-        #local total
-        #local c
+# Run cmd len times, showing a progress bar.
+# Returns 0 when all runs succeed, 1 on bad arguments or if cmd fails.
+function auto_progress_bar() {
+        local len=$1
+        local cmd=$2
+        local current=0
 
-        #file="$1"
+        is_int "$len" && [[ $len -gt 0 ]] || return 1
 
-        #if [[ -e "$file" ]]; then
-                #temp="$(mktemp)"
-
-                #total="$(wc -l "$file" | tr -cd "0-9")"
-                #((c=0))
-                #progress_bar "$c" "$total"
-
-                #while read -r line; do
-                        #((c++))
-                        #progress_bar "$c" "$total"
-                        #sane="^$(sanitize_regex "$line")$"
-                        #if ! grep -qE "$sane" "$temp"; then
-                                #echo "$line" >> "$temp"
-                        #fi
-                #done < "$file"
-                #mv -f "$temp" "$file"
-        #else
-                #return 1
-        #fi
-#}
+        progress_bar "$current" "$len" || :  # returns 1 when done
+        while [[ $current -lt $len ]]; do
+                eval "$cmd" || return 1
+                current=$((current + 1))
+                progress_bar "$current" "$len" || :  # returns 1 when done
+        done
+        return 0
+}
 

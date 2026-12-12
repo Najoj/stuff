@@ -5,14 +5,14 @@ get_freq()
         local DOY
         DOY=$(date +%j)
         # Song frequency changes
-        FREQ_L=10   # low
-        FREQ_M=5    # midd
+        FREQ_L=6    # low
+        FREQ_M=10   # midd
         FREQ_H=15   # high
 
         if (( DOY < FIRST_ADVENT + 14 )); then
-                FREQ=$FREQ_L
-        elif (( DOY > DOY_XMAS )); then
                 FREQ=$FREQ_M
+        elif (( DOY > DOY_XMAS )); then
+                FREQ=$FREQ_L
         else
                 FREQ=$FREQ_H
         fi
