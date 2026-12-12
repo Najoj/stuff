@@ -35,10 +35,10 @@ function save_lists
         DIR="${HOME}/gitspara"
         DATE="$(date +"%F %T")"
         if [[ -d "$DIR" ]]; then
-                cd "$DIR" || return
+                cd "$DIR" 	|| return
                 git add songs
                 git commit -m "songs ${DATE}"
-                cd -
+                cd - 		|| return
         fi
 }
 
