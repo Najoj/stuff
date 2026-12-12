@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ master ]
 
+permissions:
+  contents: read
+
 env:
   PYLINT_CMD: "pylint --fail-under=9"
 
@@ -40,12 +43,14 @@ jobs:
 
       - name: Run Pylint
         if: steps.changed-files.outputs.target_changed == 'true' || steps.changed-files.outputs.workflow_changed == 'true'
+        env:
+          CHANGED_FILES: ${{ steps.changed-files.outputs.changed_files }}
         run: |
           if [ "${{ steps.changed-files.outputs.workflow_changed }}" = "true" ]; then
             echo "Workflow changed – running Pylint on ALL .py files..."
-            find . -type f -name "*.py" -not -path "*/.*" | xargs $PYLINT_CMD
+            find . -type f -name "*.py" -not -path "*/.*" -exec $PYLINT_CMD {} +
           else
-            echo "Running Pylint on changed .py files: ${{ steps.changed-files.outputs.changed_files }}"
-            $PYLINT_CMD ${{ steps.changed-files.outputs.changed_files }}
+            echo "Running Pylint on changed .py files: $CHANGED_FILES"
+            $PYLINT_CMD $CHANGED_FILES
           fi
 
