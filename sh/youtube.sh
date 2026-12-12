@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-echo hej
 source "${HOME}/src/utils.sh"
 
 echo "$@" | grep -E "/(channel|user)/" && exit 1
@@ -24,6 +23,7 @@ if $AUDIO; then
         until yt-dlp 2> /tmp/ytdl_stderr --no-warnings --all-subs   \
                 -x "$URL" -o "${HOME}/%(title)s.%(ext)s"            \
                 --audio-format vorbis --audio-quality 0             \
+                --js-runtimes quickjs:/usr/bin/qjs                  \
                 --ignore-config --no-playlist  || [ "$C" -gt "$LIM" ] ; do
                 ${SLEEP} "${WAIT}"
                 ((C++))
@@ -33,6 +33,7 @@ else
         until yt-dlp 2> /tmp/ytdl_stderr --no-warnings --all-subs   \
                 -x "$URL" -o "${HOME}/%(title)s.%(ext)s"            \
                 --no-live-chat                                      \
+                --js-runtimes quickjs:/usr/bin/qjs                  \
                 --ignore-config --no-playlist  || [ "$C" -gt "$LIM" ] ; do
                 ${SLEEP} "${WAIT}"
                 ((C++))
