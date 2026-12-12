@@ -35,27 +35,43 @@ int main(int argc, char* argv[]) {
     description.add_options()
             (HELP, "Show this message")
             (PROGRESS, po::bool_switch(&show_progress)->default_value(false), "Show progress bar")
-            (FILE, po::value<std::string>(), "Input file")
             ;
+
+    po::options_description hidden("Hidden options");
+    hidden.add_options()
+            (FILE, po::value<std::string>(&file_name), "input file")
+            ;
+
+    po::options_description all_options;
+    all_options.add(description).add(hidden);
+
+    po::positional_options_description positional;
+    positional.add(FILE, 1);
+
     po::variables_map vm;
-    po::store(po::parse_command_line(argc, argv, description), vm);
+    po::store(po::command_line_parser(argc, argv)
+                      .options(all_options)
+                      .positional(positional)
+                      .run(),
+              vm);
     po::notify(vm);
     /* Parse options */
     if (vm.count(HELP)) {
-        std::cerr << description << std::endl;
-        return 1;
+        std::cerr << "Usage: " << argv[0] << " [options] [file]\n" << description << std::endl;
+        return 0;
     }
     if (vm.count(PROGRESS)) {
         show_progress = vm[PROGRESS].as<bool>();
     }
     /* File or stdin */
-    if(vm.count(FILE))
-    {
+    if (vm.count(FILE)) {
         std::ifstream in(file_name);
+        if (!in) {
+            std::cerr << "Could not open \"" << file_name << "\"\n";
+            return 1;
+        }
         print_lines(in);
-    }
-    else
-    {
+    } else {
         print_lines(std::cin);
     }
 
