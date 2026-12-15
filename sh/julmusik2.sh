@@ -5,16 +5,16 @@ get_freq()
         local DOY
         DOY=$(date +%j)
         # Song frequency changes
-        FREQ_L=6    # low
-        FREQ_M=10   # midd
-        FREQ_H=15   # high
+        FREQ_L=12   # low
+        FREQ_M=8    # midd
+        FREQ_H=5    # high
 
         if (( DOY < FIRST_ADVENT + 14 )); then
-                FREQ=$FREQ_M
+                echo "$FREQ_M"
         elif (( DOY > DOY_XMAS )); then
-                FREQ=$FREQ_L
+                echo "$FREQ_L"
         else
-                FREQ=$FREQ_H
+                echo "$FREQ_H"
         fi
 }
 
@@ -52,7 +52,7 @@ fi
 
 TEMP=$(mktemp)
 sort -u "$JULLISTA" > "$TEMP"
-mv -vn "$TEMP" "$JULLISTA"
+mv -v "$TEMP" "$JULLISTA"
 
 N=$(wc -l "$JULLISTA" | cut -d' ' -f1)
 I=0
@@ -62,7 +62,8 @@ shuf "$JULLISTA" | while read -r file; do
         printf "%d / %d. %s\n" "$I" "$N" "$file"
         if [[ -e "/media/musik/$file" ]]; then
                 mpc insert "$file"
-                echo "#${file}" >> "$RMPL"
+                # introduced a special case for rmpl
+                echo "##${file}" >> "$RMPL"
                 spela_klart "$FREQ"
         fi
 done
