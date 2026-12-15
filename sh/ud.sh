@@ -19,15 +19,18 @@ function extra {
         echo "Full uppgradering."
         date +"%F %T"
 
-        sudo su -c \
-            "   apt-get $Q update                                           && \
+        sudo bash -c \
+            "   export DEBIAN_FRONTEND=noninteractive
+                apt-get $Q update                                           && \
                 apt-get $Q autoclean                   --assume-yes         && \
                 apt-get $Q clean                                            && \
                 apt-get $Q autoremove                  --assume-yes         && \
-                apt-get $Q dist-upgrade                --assume-yes         && \
+                apt-get $Q dist-upgrade                --assume-yes           \
+                        -o Dpkg::Options::=--force-confdef                    \
+                        -o Dpkg::Options::=--force-confold                  && \
                 \
                 ${HOME}/src/update_hosts.sh
-        " 
+        " < /dev/null
         $SAVE && rm -v "${FILE}"
         avsluta
 }
@@ -37,15 +40,15 @@ function regular {
         echo "Normal uppgradering."
         date +"%F %T"
 
-
-        sudo su -c \
-            "   apt-get $Q update                                           && \
+        sudo bash -c \
+            "   export DEBIAN_FRONTEND=noninteractive
+                apt-get $Q update                                           && \
                 apt-get $Q autoremove                  --assume-yes         && \
-                apt-get $Q --only-upgrade upgrade      --assume-yes         && \
+                apt-get $Q --only-upgrade upgrade      --assume-yes           \
+                        -o Dpkg::Options::=--force-confdef                    \
+                        -o Dpkg::Options::=--force-confold                  && \
                 apt-get $Q autoclean                   --assume-yes
-            " 
-        #python3 -m pip install --no-warn-script-location --upgrade pip
-        #cabal update
+            " < /dev/null
 
         avsluta
 }
