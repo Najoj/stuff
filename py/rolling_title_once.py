@@ -8,7 +8,7 @@ Rolling song title from MPD based on elapsed song playing time.
 # for arguments
 import sys
 # MPD
-from musicpd import MPDClient
+import musicpd
 
 # Total width
 LENGTH = 38
@@ -38,7 +38,7 @@ def main():
     return_value = 0
     try:
         # Connect to the MPD server
-        client = MPDClient()
+        client = musicpd.MPDClient()
         client.connect("localhost", 6600)
         client.socket_timeout = 1  # seconds
         title_string = parser(client, str(sys.argv[1]))
@@ -86,7 +86,5 @@ def main():
 
 
 if __name__ == '__main__':
-    try:
-        sys.exit(main())
-    except Exception as e:
-        print(e)
+    sys.exit(main())
+
