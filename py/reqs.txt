@@ -1,4 +1,5 @@
-pylint
-mutagen
-python-musicpd
 matplotlib
+mplcursors
+mutagen
+pylint
+python-musicpd
