@@ -153,6 +153,7 @@ def main():
 
     lang = ''
     for arg in sys.argv[1:]:
+        # print(arg)
         if arg == '-s':
             lang = 's'
         elif arg == '-e':
@@ -204,8 +205,9 @@ def main():
                 changed = True
 
             if ARTISTSORT in file:
-                if ((ARTIST in file and file[ARTISTSORT] == file[ARTIST])
-                        or (not file[ARTISTSORT][0].strip())):
+                if (ARTIST in file and (
+                    file[ARTISTSORT] == file[ARTIST] or (
+                        not file[ARTISTSORT][0]))):
                     file.pop(ARTISTSORT)
 
             # Save tags
@@ -259,4 +261,7 @@ def main():
 
 
 if '__main__' == __name__:
-    main()
+    try:
+        main()
+    except AttributeError as e:
+        print(e)
