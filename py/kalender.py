@@ -83,8 +83,7 @@ class Date:
         self.red_day = red
         self.flag_day = flag
 
-        self.day_of_week = 0 if year == 0 else get_day_of_week(
-            year, month, day)
+        self.day_of_week = 0 if year == 0 else get_day_of_week(year, month, day)
 
         _is_leap_year = skottaar(year)
         self._days_in_month = {jan: 31,
@@ -208,7 +207,15 @@ class Date:
             return True
         # elif other.day > self.day:
         return False
-
+    
+    def __eq__(self, other):
+        assert type(other) == datetime.datetime
+        result = False
+        if self.red_day:
+            result = self.year == other.year or self.year == 0
+            result = result and self.month == other.month and self.day == other.day
+            result = result and self.day == other.day
+        return result
 
 def skaertorsdagen(year: int) -> Date:
     """
@@ -684,13 +691,13 @@ def fjaerde_advent(_aar):
     return _advent
 
 
-def main(aar: int):
+def main(aar: int, xmobar: bool = False):
     """ Collect important dates to put in calcurse format """
     dates = [
         # Januari
         # Varje år
         Date(0, jan, 1, description='Nyårsdagen', red=True, flag=True),
-        Date(0, jan, 5, description='Trettondagsafton', red=True, flag=False),
+        Date(0, jan, 5, description='Trettondagsafton', red=False, flag=False),
         Date(0, jan, 6, description='Trettondedag jul', red=True, flag=False),
         Date(0, jan, 28, description='Konungens namnsdag', red=False, flag=True),
         # Februari
@@ -756,18 +763,54 @@ def main(aar: int):
         Date(0, dec, 24, description='Julafton', red=False, flag=False),
         Date(0, dec, 25, description='Juldagen', red=True, flag=True),
         Date(0, dec, 26, description='Annandag jul', red=True, flag=False),
-        Date(0, dec, 31, description='Nyårsafton', red=True, flag=False),
+        Date(0, dec, 31, description='Nyårsafton', red=False, flag=False),
     ]
     if valaar(aar):
         dates.append(valdagen(aar))
 
-    for date in sorted(dates, reverse=True):
-        print(date)
+    if xmobar:
+        week = ''
+        start_date = datetime.datetime(year=aar, month=1, day=1)
+        end_date = datetime.datetime(year=aar, month=12, day=31)
+        delta = datetime.timedelta(days=1)
+        
+        # Rewind to Monday
+        while start_date.isoweekday() > 1:
+            start_date -= delta
+        # Forward until Sunday
+        while end_date.isoweekday() < 7:
+            end_date += delta
+            
+        while start_date <= end_date:
+            red = start_date.isoweekday() == 7  # Sundays are red
+            if start_date in dates:
+                red = True
+            
+            if start_date.isoweekday() == 1:   # Monday, new week
+                week = start_date.strftime('%V ')
+            
+            week += start_date.strftime('{} %d{}'.format(
+                'Rs' if red else '',
+                'Re' if red else ''
+            ))
+                
+            if start_date.isoweekday() == 7:  # Sunday, final week
+                week = week.replace('ReRs', '')
+                print(week)
+            
+            start_date += delta
+            # end if
+        # end while
+        # Continue rest of week?
+    else:
+        for date in sorted(dates, reverse=True):
+            print(date)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('aar', nargs='?', const='c')
+    parser.add_argument('--xmobar', action='store_true')
     arguments = parser.parse_args()
 
     if arguments.aar is None:
@@ -777,4 +820,4 @@ if __name__ == '__main__':
         aar = int(aar)
     else:
         aar = int(arguments.aar)
-    main(aar)
+    main(aar, xmobar=arguments.xmobar)
