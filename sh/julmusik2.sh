@@ -1,5 +1,12 @@
 #!/usr/bin/env bash
 
+remove_christmas_songs()
+{
+        while read -r file; do
+            echo '#'"$file" 
+        done < "$JULLISTA" >> "$RMPL"
+}
+
 get_freq()
 {
         local DOY
@@ -32,9 +39,11 @@ TWENTY_DAY=13  # January 13
 
 if (( FIRST_ADVENT > DOY )); then
         print_warning "Det har inte varit första advent än."
+        remove_christmas_songs
         exit 1
 elif (( TWENTY_DAY >= DOY )); then
         print_warning "Tjugondagen har redan varit"
+        remove_christmas_songs
         exit 1
 fi
 
